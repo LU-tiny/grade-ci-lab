@@ -11,10 +11,7 @@ pipeline {
     stages {
         stage('Install') {
             steps {
-                bat '''
-                npm.cmd config set registry https://registry.npmmirror.com
-                npm.cmd ci
-                '''
+                bat 'npm.cmd ci'
             }
         }
         stage('Build') {
@@ -23,18 +20,24 @@ pipeline {
             }
         }
         stage('API tests') {
-            steps { bat 'npm.cmd test' }
+            steps {
+                bat 'npm.cmd test'
+            }
             post {
-                always { junit 'reports/newman.xml' allowEmptyResults: true }
+                always {
+                    junit testResults: 'reports/newman.xml', allowEmptyResults: true
+                }
             }
         }
         stage('Archive') {
             steps {
-                archiveArtifacts artifacts: 'dist/**,revision.txt', fingerprint: true, allowEmptyArchive: true
+                archiveArtifacts artifacts: 'dist/**', fingerprint: true, allowEmptyArchive: true
             }
         }
         stage('Deploy to staging') {
-            steps { bat 'npm.cmd run deploy' }
+            steps {
+                bat 'npm.cmd run deploy'
+            }
         }
     }
 }
