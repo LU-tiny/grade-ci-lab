@@ -24,6 +24,11 @@ jobs:
       - name: Build
         run: npm run build
 
+      - name: Start API service
+        run: |
+          npm run start &
+          sleep 3
+
       - name: Run npm test
         run: npm run test:api
 
