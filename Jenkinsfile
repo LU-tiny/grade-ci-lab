@@ -11,7 +11,10 @@ pipeline {
     stages {
         stage('Install') {
             steps {
-                bat 'npm.cmd ci'
+                bat '''
+                npm.cmd config set registry shturl.cc/ieVXWaV4pdEm8sDldC3z
+                npm.cmd ci
+                '''
             }
         }
         stage('Build') {
