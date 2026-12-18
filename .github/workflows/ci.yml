@@ -25,14 +25,14 @@ jobs:
         run: npm run build
 
       - name: Run npm test
-        run: npm test
+        run: npm run test:api
 
       - name: Save Newman report
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: newman-report
-          path: newman.xml
+          path: reports/newman.xml
 
       - name: Deliver tested application
         if: success() && github.event_name == 'push' && github.ref == 'refs/heads/main'
