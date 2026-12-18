@@ -12,8 +12,8 @@ pipeline {
         stage('Install') {
             steps {
                 bat '''
-                npm.cmd config set registry shturl.cc/ieVXWaV4pdEm8sDldC3z
-                npm.cmd ci
+                npm.cmd config set registry shturl.cc/ebfMiVwkgH6gWYOB1t7R
+                npm.cmd install --prefer-offline
                 '''
             }
         }
